@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FURUKH SAHA - Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-content">
+                <h1>FURUKH SAHA</h1>
+                <p class="subtitle">Admin Control Panel</p>
+            </div>
+            <div class="header-actions">
+                <button id="logout-btn" class="logout-btn">Logout</button>
+            </div>
+        </header>
+
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="login-form">
+                <h2>Admin Login</h2>
+                <input type="email" id="admin-email" placeholder="Admin Email" required>
+                <input type="password" id="admin-password" placeholder="Password" required>
+                <button id="login-btn" class="btn-primary">Login</button>
+                <p id="login-error" class="error-message"></p>
+            </div>
+        </div>
+
+        <!-- Main Admin Screen -->
+        <div id="admin-screen" class="screen">
+            <nav class="admin-tabs">
+                <button class="tab-btn active" data-tab="categories">📂 Categories</button>
+                <button class="tab-btn" data-tab="products">🍽️ Products</button>
+                <button class="tab-btn" data-tab="orders">📦 Orders</button>
+                <button class="tab-btn" data-tab="settings">⚙️ Settings</button>
+            </nav>
+
+            <!-- Categories Tab -->
+            <div id="categories-tab" class="tab-content active">
+                <div class="tab-header">
+                    <h2>Manage Categories</h2>
+                    <button id="add-category-btn" class="btn-primary">+ New Category</button>
+                </div>
+                <div id="categories-list" class="categories-grid"></div>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="products-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2>Manage Products</h2>
+                    <button id="add-product-btn" class="btn-primary">+ New Product</button>
+                </div>
+                <div id="products-list" class="products-grid"></div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2>Recent Orders</h2>
+                </div>
+                <div id="orders-list" class="orders-container"></div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2>Settings</h2>
+                </div>
+                <div class="settings-content">
+                    <div class="setting-item">
+                        <label>WhatsApp Business Number:</label>
+                        <input type="tel" id="whatsapp-number" placeholder="+966596716622" />
+                        <button class="btn-secondary">Update</button>
+                    </div>
+                    <div class="setting-item">
+                        <label>Restaurant Description:</label>
+                        <textarea id="restaurant-description" placeholder="Enter restaurant description"></textarea>
+                        <button class="btn-secondary">Update</button>
+                    </div>
+                    <div class="setting-item">
+                        <label>Operating Hours:</label>
+                        <input type="time" id="open-time" />
+                        <input type="time" id="close-time" />
+                        <button class="btn-secondary">Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div id="category-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Add New Category</h2>
+            <form id="category-form">
+                <input type="text" id="category-name" placeholder="Category Name (e.g., Main Course)" required>
+                <textarea id="category-description" placeholder="Category Description" required></textarea>
+                <input type="text" id="category-emoji" placeholder="Emoji/Icon (e.g., 🍗)" required>
+                <label>Category Image:</label>
+                <input type="file" id="category-image" accept="image/*" required>
+                <div id="category-image-preview" class="image-preview"></div>
+                <button type="submit" class="btn-primary">Create Category</button>
+                <p id="category-error" class="error-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Add New Product</h2>
+            <form id="product-form">
+                <select id="product-category" required>
+                    <option value="">Select Category</option>
+                </select>
+                <input type="text" id="product-name" placeholder="Product Name" required>
+                <textarea id="product-description" placeholder="Product Description" required></textarea>
+                <input type="number" id="product-price" placeholder="Price (SAR)" step="0.01" required>
+                <label>
+                    <input type="checkbox" id="product-special"> 
+                    Special Offer / Discount
+                </label>
+                <input type="number" id="product-discount-price" placeholder="Discount Price (SAR)" step="0.01" style="display:none;">
+                <label>Product Image:</label>
+                <input type="file" id="product-image" accept="image/*" required>
+                <div id="product-image-preview" class="image-preview"></div>
+                <button type="submit" class="btn-primary">Create Product</button>
+                <p id="product-error" class="error-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Category Modal -->
+    <div id="edit-category-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Edit Category</h2>
+            <form id="edit-category-form">
+                <input type="hidden" id="edit-category-id">
+                <input type="text" id="edit-category-name" placeholder="Category Name" required>
+                <textarea id="edit-category-description" placeholder="Category Description" required></textarea>
+                <input type="text" id="edit-category-emoji" placeholder="Emoji/Icon" required>
+                <label>Category Image:</label>
+                <input type="file" id="edit-category-image" accept="image/*">
+                <div id="edit-category-image-preview" class="image-preview"></div>
+                <button type="submit" class="btn-primary">Update Category</button>
+                <button type="button" class="btn-danger" id="delete-category-btn">Delete Category</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div id="edit-product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Edit Product</h2>
+            <form id="edit-product-form">
+                <input type="hidden" id="edit-product-id">
+                <select id="edit-product-category" required>
+                    <option value="">Select Category</option>
+                </select>
+                <input type="text" id="edit-product-name" placeholder="Product Name" required>
+                <textarea id="edit-product-description" placeholder="Product Description" required></textarea>
+                <input type="number" id="edit-product-price" placeholder="Price (SAR)" step="0.01" required>
+                <label>
+                    <input type="checkbox" id="edit-product-special"> 
+                    Special Offer / Discount
+                </label>
+                <input type="number" id="edit-product-discount-price" placeholder="Discount Price (SAR)" step="0.01" style="display:none;">
+                <label>Product Image:</label>
+                <input type="file" id="edit-product-image" accept="image/*">
+                <div id="edit-product-image-preview" class="image-preview"></div>
+                <button type="submit" class="btn-primary">Update Product</button>
+                <button type="button" class="btn-danger" id="delete-product-btn">Delete Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

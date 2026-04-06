@@ -1,0 +1,21 @@
+{
+    "name": "FURUKH SAHA - Luxury Food Delivery",
+    "short_name": "FURUKH SAHA",
+    "description": "Experience the finest Saudi Arabian cuisine with luxury delivery",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#800000",
+    "theme_color": "#FF8C00",
+    "icons": [
+        {
+            "src": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=192&h=192&fit=crop&crop=center",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=512&h=512&fit=crop&crop=center",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

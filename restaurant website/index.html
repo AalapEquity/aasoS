@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FURUKH SAHA - Luxury Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest-new.json">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>FURUKH SAHA</h1>
+                <span class="tagline">Luxury Dining Experience</span>
+            </div>
+            <div class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#menu">Menu</a>
+                <a href="#about">About</a>
+                <div class="vip-badge">VIP</div>
+                <button id="cart-btn" class="cart-btn">Cart (<span id="cart-count">0</span>)</button>
+                <button id="lang-toggle" class="lang-btn">EN | AR</button>
+                <a href="admin.html" class="admin-link" title="Admin Panel">⚙️</a>
+            </div>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h2>Welcome to FURUKH SAHA</h2>
+            <p>Experience the finest Saudi Arabian cuisine delivered to your doorstep</p>
+            <a href="#menu" class="cta-btn">Explore Menu</a>
+        </div>
+        <div class="floating-cards">
+            <div class="food-card card1">
+                <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=200&h=200&fit=crop&crop=center" alt="Chicken Mandi">
+                <p>Chicken Mandi</p>
+            </div>
+            <div class="food-card card2">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=200&h=200&fit=crop&crop=center" alt="Sawa'a">
+                <p>Sawa'a</p>
+            </div>
+            <div class="food-card card3">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=200&h=200&fit=crop&crop=center" alt="Kabsa">
+                <p>Kabsa</p>
+            </div>
+            <div class="food-card card4">
+                <img src="https://images.unsplash.com/photo-1532636876-e2a03e0ee4ce?w=200&h=200&fit=crop&crop=center" alt="Grilled Chicken">
+                <p>Grilled Chicken</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu">
+        <h2>Our Exclusive Menu</h2>
+        <div class="category-bar-container">
+            <div class="category-bar" id="category-bar"></div>
+        </div>
+        <div class="menu-grid" id="menu-grid"></div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About FURUKH SAHA</h2>
+        <p>Indulge in the epitome of luxury dining with FURUKH SAHA, where traditional Saudi Arabian flavors meet modern elegance. Our expert chefs craft each dish with the finest ingredients, delivering an unforgettable culinary journey to your doorstep.</p>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Your Cart</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">
+                <strong>Total: SAR <span id="cart-total">0</span></strong>
+            </div>
+            <button id="checkout-btn" class="cta-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Order Form Modal -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Complete Your Order</h2>
+            <form id="order-form">
+                <input type="text" id="customer-name" placeholder="Full Name" required>
+                <input type="tel" id="customer-phone" placeholder="Phone Number" required>
+                <textarea id="customer-address" placeholder="Delivery Address" required></textarea>
+                <button type="submit" class="cta-btn">Send Order via WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 FURUKH SAHA. All rights reserved.</p>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
